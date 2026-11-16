@@ -6,6 +6,9 @@ export interface Round {
   course: string
   date: string
   createdAt: string
+  courseName: string
+  totalScore: number | null
+  pars: number[]     // per hole, from the stored par column
   holes: HoleEntry[]
 }
 
@@ -25,21 +28,27 @@ export async function getRounds(): Promise<Round[]> {
     getCachedRows('round_holes').catch(() => [] as Record<string, string>[]),
   ])
 
-  const holesByRound = new Map<string, HoleEntry[]>()
+  const holesByRound = new Map<string, Record<string, string>[]>()
   for (const r of holeRows) {
     const id = r.round_id
     if (!holesByRound.has(id)) holesByRound.set(id, [])
-    holesByRound.get(id)!.push(rowToHole(r))
+    holesByRound.get(id)!.push(r)
   }
 
   return roundRows
-    .map(r => ({
-      id: r.id,
-      course: r.course,
-      date: r.date,
-      createdAt: r.created_at,
-      holes: (holesByRound.get(r.id) ?? []).sort((a, b) => 0),
-    }))
+    .map(r => {
+      const rows = (holesByRound.get(r.id) ?? []).sort((a, b) => Number(a.hole_number) - Number(b.hole_number))
+      return {
+        id: r.id,
+        course: r.course,
+        courseName: r.course_name || (r.course === CHARLIE_YATES.key ? CHARLIE_YATES.name : r.course),
+        date: r.date,
+        createdAt: r.created_at,
+        totalScore: r.total_score ? Number(r.total_score) : null,
+        pars: rows.map((h, i) => Number(h.par) || getParsForCourse(r.course)[i] || 4),
+        holes: rows.map(rowToHole),
+      }
+    })
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 

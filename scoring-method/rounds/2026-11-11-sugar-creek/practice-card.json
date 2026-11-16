@@ -1,0 +1,63 @@
+{
+  "player": "Reid",
+  "date": "2026-11-16",
+  "sourceRound": {
+    "course": "Sugar Creek Golf & Tennis",
+    "date": "2026-11-11",
+    "score": 104
+  },
+  "games": [
+    {
+      "key": "short_putts",
+      "label": "1 Putt Circle – Short Putts",
+      "feedbackRow": "1",
+      "pp": 0,
+      "targetDistance": "4 ft",
+      "targetScore": null,
+      "success": "Holed"
+    },
+    {
+      "key": "long_putts",
+      "label": "2 Putt Circle – Long Putts",
+      "feedbackRow": "2",
+      "pp": 3,
+      "targetDistance": "30 ft",
+      "targetScore": null,
+      "success": "Stops inside the 4 ft one-putt circle"
+    },
+    {
+      "key": "chipping",
+      "label": "3 Shot Circle – Chipping",
+      "feedbackRow": "B",
+      "pp": 9,
+      "targetDistance": "15 yds",
+      "targetScore": null,
+      "success": "Stops inside the 30 ft two-putt circle"
+    },
+    {
+      "key": "wedges",
+      "label": "3 Shot Scoring Zone – Wedges",
+      "feedbackRow": "B",
+      "pp": 9,
+      "targetDistance": "50 yds",
+      "targetScore": null,
+      "success": "Stops on the green within 30 ft"
+    },
+    {
+      "key": "go_to_club",
+      "label": "Go To Club",
+      "feedbackRow": "A",
+      "pp": 6,
+      "targetDistance": "205 yds (5-wood) · 30 yd fairway",
+      "targetScore": null,
+      "success": "Finishes inside the fairway markers"
+    }
+  ],
+  "totalPP": 27,
+  "keysToPractice": [
+    "Get down in 3 from inside 100 (9 ✗)",
+    "Reach 100 yds in regulation (6 ✗)",
+    "3-putts: long-putt pace (3 ✗)"
+  ],
+  "notes": []
+}

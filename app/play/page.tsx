@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getRounds, getParsForCourse } from '@/lib/queries/rounds'
+import { getRounds } from '@/lib/queries/rounds'
 import { calcSummary, calcAggregate, CHARLIE_YATES } from '@/lib/round-scoring'
 
 export const dynamic = 'force-dynamic'
@@ -14,7 +14,7 @@ function fmt(date: string) {
 
 export default async function PlayPage() {
   const rounds = await getRounds()
-  const summaries = rounds.map(r => calcSummary(r.holes, getParsForCourse(r.course)))
+  const summaries = rounds.map(r => calcSummary(r.holes, r.pars))
   const agg = calcAggregate(summaries)
 
   return (

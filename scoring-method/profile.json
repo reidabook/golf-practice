@@ -1,0 +1,12 @@
+{
+  "player": "Reid",
+  "practice": {
+    "shortPuttFeet": 4,
+    "longPuttFeet": 30,
+    "chipYards": 15,
+    "wedgeYards": 50,
+    "goToClub": "5-wood",
+    "goToClubYards": 205,
+    "fairwayWidthYards": 30
+  }
+}

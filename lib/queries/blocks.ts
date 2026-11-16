@@ -1,5 +1,6 @@
 import { getCachedRows, getRows, nullStr, today } from '@/lib/sheets'
 import { rowToDrill } from '@/lib/queries/drills'
+import { drillTarget, blockTotalSessions } from '@/lib/block-targets'
 import type { ActiveBlockInfo, BlockWithDayLogs, TrainingBlock } from '@/lib/types'
 
 function rowToBlock(r: Record<string, string>): TrainingBlock {
@@ -8,17 +9,20 @@ function rowToBlock(r: Record<string, string>): TrainingBlock {
     target_sessions: Number(r.target_sessions),
     status: r.status as TrainingBlock['status'],
     started_at: r.started_at, completed_at: nullStr(r.completed_at),
+    round_id: nullStr(r.round_id ?? ''),
   }
 }
 
 async function fetchBlockInfo(
   block: TrainingBlock,
   allLogs: Record<string, string>[],
-  templateDrillCounts: Map<string, number>
+  templateDrillTargets: Map<string, string[]>
 ): Promise<ActiveBlockInfo> {
   const blockLogs = allLogs.filter(l => l.block_id === block.id)
   const scoredLogs = blockLogs.filter(l => parseBoolStr(l.skipped) === false && l.score !== '')
-  const total_drills = (block.template_id ? (templateDrillCounts.get(block.template_id) ?? 0) : 0) * block.target_sessions
+  const total_drills = block.template_id
+    ? blockTotalSessions(templateDrillTargets.get(block.template_id) ?? [], block.target_sessions)
+    : 0
   return { block, completed_drills: scoredLogs.length, total_drills,
     todays_drill_count: scoredLogs.filter(l => l.log_date === today()).length }
 }
@@ -37,15 +41,16 @@ export async function getActiveBlocks(): Promise<ActiveBlockInfo[]> {
     getCachedRows('training_blocks'), getCachedRows('block_templates'),
     getCachedRows('block_template_drills'), getCachedRows('drill_logs'),
   ])
-  const templateDrillCounts = new Map<string, number>()
+  // Per template: each drill's session-target override ('' = use the block's target)
+  const templateDrillTargets = new Map<string, string[]>()
   for (const btd of btdRows) {
-    templateDrillCounts.set(btd.template_id, (templateDrillCounts.get(btd.template_id) ?? 0) + 1)
+    templateDrillTargets.set(btd.template_id, [...(templateDrillTargets.get(btd.template_id) ?? []), btd.target_sessions ?? ''])
   }
   const activeBlocks = blockRows
     .filter(r => r.status === 'active')
     .sort((a, b) => b.started_at.localeCompare(a.started_at))
     .map(r => rowToBlock(withTemplateName(r, templateRows)))
-  return Promise.all(activeBlocks.map(b => fetchBlockInfo(b, logRows, templateDrillCounts)))
+  return Promise.all(activeBlocks.map(b => fetchBlockInfo(b, logRows, templateDrillTargets)))
 }
 
 export async function getActiveBlock(): Promise<ActiveBlockInfo | null> {
@@ -103,5 +108,6 @@ export async function isBlockComplete(blockId: string): Promise<boolean> {
   if (templateDrills.length === 0) return false
   const scoredLogs = logRows.filter(r => r.get('block_id') === blockId && r.get('skipped').toLowerCase() === 'false' && r.get('score') !== '')
   const target = Number(block.target_sessions)
-  return templateDrills.every(btd => scoredLogs.filter(l => l.get('drill_id') === btd.get('drill_id')).length >= target)
+  return templateDrills.every(btd =>
+    scoredLogs.filter(l => l.get('drill_id') === btd.get('drill_id')).length >= drillTarget(btd.get('target_sessions'), target))
 }

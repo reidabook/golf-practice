@@ -1,4 +1,5 @@
-import { getCachedRows, today } from '@/lib/sheets'
+import { getCachedRows, today, nullNum, nullStr } from '@/lib/sheets'
+import { drillTarget } from '@/lib/block-targets'
 import { rowToDrill } from '@/lib/queries/drills'
 import type { BlockDrillItem, DrillComparison } from '@/lib/types'
 
@@ -39,6 +40,9 @@ export async function getBlockDrills(blockId: string): Promise<BlockDrillItem[]>
         scores: drillLogs.map(l => Number(l.score)).reverse(),
         today_score: todayLog ? Number(todayLog.score) : null,
         skipped_today: !todayLog && skippedToday.has(btd.drill_id),
+        target_sessions: drillTarget(btd.target_sessions, Number(block.target_sessions)),
+        target_score: nullNum(btd.target_score ?? ''),
+        target_distance: nullStr(btd.target_distance ?? ''),
       } satisfies BlockDrillItem
     })
     .filter((x): x is BlockDrillItem => x !== null)

@@ -55,6 +55,10 @@ Dynamic route pages (`[blockId]`, `[drillId]`) are exempt.
 | `training-blocks` | training_blocks | Active/completed block instances |
 | `drill-logs` | drill_logs | Individual scored drill entries |
 | `handicap-snapshots` | handicap_snapshots | GHIN handicap history |
+| `rounds` | rounds | Played rounds (Play Mode + scoring-method push). Columns: id, course, date, created_at, course_name, tee, total_score |
+| `round-holes` | round_holes | Per hole: id, round_id, hole_number, par, shots_to_sz, approaches_in_sz, total_putts, putts_inside_4ft, penalty, score, short_putts_missed |
+
+**Added 2026-11-16 (Scoring Method practice cards):** `block-templates.kind` (`practice_card` = hidden), `block-template-drills.target_sessions` / `target_score` / `target_distance` (blank = use the block's target), `training-blocks.round_id`. Created by `scripts/scoring-method/push.mjs setup`.
 
 Tab names use hyphens; the `TABS` map in `lib/sheets.ts` translates to underscore-keyed identifiers used throughout the codebase.
 
@@ -216,6 +220,9 @@ No data layer. Settings live in `localStorage` (`tempo-settings`).
 - `components/tempo/swing-dial.tsx` — circular ring + golfer, animated from the engine via `requestAnimationFrame`; the golfer is sprite-sheet video frames drawn on a `<canvas>` over the ring (`spriteFrame` in `lib/tempo.ts`)
 - `components/tempo/swing-sprites.ts` + `public/tempo/<shot>.webp` — GENERATED golfer sprites (video frames) per shot type and their layout/timing; regenerate with `python3 scripts/build-swing-sprite.py` (needs `ffmpeg`, `opencv-python`, `numpy`) from the key stills and clips in `scripts/assets/<shot>/`
 - `components/tempo/tempo-page-client.tsx` — UI, wake lock, settings persistence
+
+### "Scoring Method practice cards"
+See `features/scoring-method.md`. `lib/scoring-method.ts` (pure, shared with `scripts/scoring-method/*` and the `.claude/skills/scoring-method-*` skills) builds scorecards and practice cards; `push.mjs` writes them to the sheet as a round + hidden template + active block. Per-drill session targets: `lib/block-targets.ts`, used by `getBlockDrills`, `getActiveBlocks` and `isBlockComplete`.
 
 ### "Scoring direction"
 Per-drill flag (`higher_better` / `lower_better`). Used for trend color, personal best logic, and UI labels.

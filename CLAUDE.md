@@ -29,6 +29,9 @@ Documentation updates must be included in the same commit as the code change. Ne
 
 ## Agent skills
 
+### Scoring Method
+`.claude/skills/scoring-method-scorecard` (round → digital scorecard) and `.claude/skills/scoring-method-practice-card` (scorecard → practice card → app block). Logic in `lib/scoring-method.ts`; scripts in `scripts/scoring-method/`. `push.mjs` writes to the Google Sheet only with `--write` — always dry-run and get confirmation first. See `features/scoring-method.md`.
+
 ### Issue tracker
 
 GitHub Issues on `reidabook/golf-practice` via `gh`. See `docs/agents/issue-tracker.md`.

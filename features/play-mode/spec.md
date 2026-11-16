@@ -1,5 +1,7 @@
 # Play Mode — Feature Spec
 
+> **2026-11-16:** `getRounds()` now reads each hole's stored `par` (and sorts by `hole_number`), so rounds pushed by the scoring-method skills from any course summarise correctly. `rounds` gained `course_name`, `tee`, `total_score`; `round-holes` gained `score`, `short_putts_missed` (see `features/scoring-method.md`).
+
 > **Status (2026-10-06):** Hidden. The Play nav tab was replaced by Tempo. Routes `/play` and `/play/round` and all code remain and work by direct URL. To restore, add the tab back in `components/nav/bottom-nav.tsx`.
 
 Tracks per-hole stats during an actual round using The Scoring Method by Will Robins. Produces a post-round summary that maps weaknesses to focus areas.

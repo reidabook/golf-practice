@@ -44,7 +44,8 @@
 - `target_sessions` on `training-blocks` and `block-templates` tabs: how many times each drill must be scored (non-skipped) to finish the block
 - Each non-skipped scored log = one session for that drill
 - Multiple sessions per calendar day are all counted
-- Block is complete when every drill's session count ≥ `target_sessions`
+- **Per-drill targets**: a `block-template-drills` row may set its own `target_sessions` (blank = the block's). Practice-card blocks use this for #PP per game. `lib/block-targets.ts → drillTarget()` is the single rule
+- Block is complete when every drill's session count ≥ its target
 - `isBlockComplete(blockId)` in `lib/queries/blocks.ts` is the canonical check — uses uncached `getRows` since it runs immediately after a write
 
 ### Drill Scoring
@@ -81,7 +82,7 @@
 - Empty boxes = sessions still to play; `highlightNext` gives the next one a flag-yellow fill and underline
 - `showBest` adds a flag-yellow corner to the best score
 - `animateIndex` draws that box's mark in (300 ms) — used right after saving
-- Data: `getBlockDrills()` returns `scores` (oldest first) and `today_score` per drill
+- Data: `getBlockDrills()` returns `scores` (oldest first), `today_score`, and `target_sessions` (strip length) per drill
 
 ### Feedback
 - Status badges: Default, Done, Active, Ended Early, Skipped, trend indicators (↑ ↓ → ★)

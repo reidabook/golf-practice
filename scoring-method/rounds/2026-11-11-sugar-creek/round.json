@@ -1,0 +1,121 @@
+{
+  "player": "Reid",
+  "course": "Sugar Creek Golf & Tennis",
+  "tee": "White",
+  "date": "2026-11-11",
+  "holes": [
+    {
+      "par": 4,
+      "score": 5,
+      "putts": 2,
+      "shotsToSZ": 3
+    },
+    {
+      "par": 5,
+      "score": 6,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 8,
+      "putts": 2,
+      "shotsToSZ": 3
+    },
+    {
+      "par": 5,
+      "score": 6,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 6,
+      "putts": 1,
+      "inRegulation": true
+    },
+    {
+      "par": 3,
+      "score": 3,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 8,
+      "putts": 2,
+      "shotsToSZ": 4
+    },
+    {
+      "par": 4,
+      "score": 5,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 3,
+      "score": 4,
+      "putts": 3,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 5,
+      "putts": 1,
+      "inRegulation": true
+    },
+    {
+      "par": 3,
+      "score": 5,
+      "putts": 0,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 6,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 5,
+      "putts": 2,
+      "shotsToSZ": 3
+    },
+    {
+      "par": 4,
+      "score": 8,
+      "putts": 2,
+      "shotsToSZ": 4
+    },
+    {
+      "par": 4,
+      "score": 6,
+      "putts": 2,
+      "inRegulation": true
+    },
+    {
+      "par": 4,
+      "score": 6,
+      "putts": 3,
+      "inRegulation": true
+    },
+    {
+      "par": 3,
+      "score": 3,
+      "putts": 1,
+      "inRegulation": true
+    },
+    {
+      "par": 5,
+      "score": 9,
+      "putts": 3,
+      "shotsToSZ": 5
+    }
+  ],
+  "notes": [
+    "Y holes assumed to reach 100 yds in exactly regulation.",
+    "No short putts missed inside 4 ft (player's account); no penalties.",
+    "Hole 11: Shot Scope showed no putts (0), matching its back-nine total of 16."
+  ]
+}

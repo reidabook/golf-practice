@@ -22,6 +22,7 @@ export interface BlockTemplate {
   target_sessions: number
   is_default: boolean
   created_at: string
+  kind?: string | null       // '' / null = normal; 'practice_card' = hidden, made by the scoring-method push script
   drills?: TemplateDrill[]
 }
 
@@ -30,6 +31,9 @@ export interface TemplateDrill {
   template_id: string
   drill_id: string
   sort_order: number
+  target_sessions?: number | null  // per-drill session target; null = use the block's
+  target_score?: number | null
+  target_distance?: string | null
   drill: Drill
 }
 
@@ -41,6 +45,7 @@ export interface TrainingBlock {
   status: BlockStatus
   started_at: string
   completed_at: string | null
+  round_id?: string | null   // practice-card blocks: the round they were built from
 }
 
 export interface DrillLog {
@@ -67,6 +72,9 @@ export interface BlockDrillItem {
   scores: number[]         // non-skipped scores in this block, oldest first (scorecard strip)
   today_score: number | null  // most recent score logged today, if any
   skipped_today: boolean   // skipped today and not scored since
+  target_sessions: number  // sessions needed for this drill (per-drill override or the block's)
+  target_score: number | null      // practice cards: score to beat
+  target_distance: string | null   // practice cards: e.g. "30 ft"
 }
 
 export interface DrillComparison {

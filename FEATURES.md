@@ -11,4 +11,5 @@ Detailed feature specs live in `features/`. Read the relevant file(s) before mak
 | `features/tempo.md` | Tempo tab — tempo trainer for putting, chipping, full swing |
 | `features/redesign/spec.md` | Range Card redesign — 4-tab IA, tokens, scorecard strip (design rationale; built) |
 | `features/play-mode/spec.md` | Play Mode — on-course round tracker (hidden from nav) |
+| `features/scoring-method.md` | Scoring Method skills, scorecard/practice-card logic, practice-card blocks, push script |
 | `features/shared.md` | Navigation, data/business logic, UI patterns (cross-cutting) |

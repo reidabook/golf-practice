@@ -23,6 +23,8 @@ Header action changes with the tab: **New drill** (Drills), **New block** (Block
 
 ## Blocks (templates)
 
+- Practice-card templates (`kind = practice_card`, created by the scoring-method push script) are not listed
+
 - One row per template: name, "N sessions · M drills", **Start** button
   - The running block's template shows a **Running** tag instead of Start
   - One block runs at a time: Start while another is running asks "End *[current]* and start *[new]*?" (`components/library/start-block-button.tsx`); confirming ends the current block early and starts the new one (`startBlock` ends any active block server-side)

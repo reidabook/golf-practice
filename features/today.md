@@ -9,7 +9,7 @@ Today is the running block's drill list. Open the app → one tap to the next dr
 ## Block running (`components/today/today-client.tsx`)
 
 ### Header
-- Date label ("MON, NOV 9"), block name (template's current name), "Session X of Y · N of M done today"
+- Date label ("MON, NOV 9"), block name (template's current name), "Session X of Y · N of M done today" (Y = the largest drill target)
   - Session X = the session the least-played drill is on
 - **⋯** button opens a bottom sheet: **Mark complete**, **End early**, **Delete block** — each asks to confirm
   - Mark complete → status `completed`, goes to the block's page in Progress
@@ -19,7 +19,8 @@ Today is the running block's drill list. Open the app → one tap to the next dr
 ### Up next
 - Drills not scored today, in template order. Each row: name, unit + direction arrow, **scorecard strip** of this block's scores (see `features/shared.md`)
 - First row is the next drill: flag-yellow left bar and its next scorecard box highlighted
-- "Target met" tag once a drill reaches `target_sessions` (still tappable; extra scores don't count toward the block)
+- Practice-card drills show a line under the name: **PP x/y · Target n · distance** ("Set a baseline" when there's no target score yet) — see `features/scoring-method.md`
+- "Target met" tag once a drill reaches its target (per-drill `target_sessions`, else the block's) (still tappable; extra scores don't count toward the block)
 - Rows open the drill scorer
 
 ### All done

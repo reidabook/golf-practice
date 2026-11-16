@@ -26,8 +26,10 @@ export function TodayClient({ block, drills, dateLabel }: TodayClientProps) {
   const doneToday = drills.filter((d) => d.done_today || d.skipped_today)
   const next = upNext[0] ?? null
   const minSessions = drills.length ? Math.min(...drills.map((d) => d.session_count)) : 0
+  // Drills may have their own targets (practice cards: #PP per game); the header shows the largest
+  const maxTarget = drills.length ? Math.max(...drills.map((d) => d.target_sessions)) : block.target_sessions
   // Today's session = the one the least-played drill is on
-  const sessionNumber = Math.max(1, Math.min(upNext.length > 0 ? minSessions + 1 : minSessions, block.target_sessions))
+  const sessionNumber = Math.max(1, Math.min(upNext.length > 0 ? minSessions + 1 : minSessions, maxTarget))
 
   return (
     <div className={cn(next && 'pb-24')}>
@@ -36,7 +38,7 @@ export function TodayClient({ block, drills, dateLabel }: TodayClientProps) {
         title={block.name}
         subtitle={
           <>
-            Session {sessionNumber} of {block.target_sessions} · {doneToday.length} of {drills.length} done today
+            Session {sessionNumber} of {maxTarget} · {doneToday.length} of {drills.length} done today
           </>
         }
         action={<BlockMenu block={block} />}
@@ -107,7 +109,7 @@ function DirectionHint({ item }: { item: BlockDrillItem }) {
 
 function DrillRow({ item, block, isNext }: { item: BlockDrillItem; block: TrainingBlock; isNext: boolean }) {
   const { drill } = item
-  const finished = item.session_count >= block.target_sessions
+  const finished = item.session_count >= item.target_sessions
   return (
     <Link
       href={`/blocks/${block.id}/drills/${drill.id}`}
@@ -121,9 +123,10 @@ function DrillRow({ item, block, isNext }: { item: BlockDrillItem; block: Traini
         </p>
         <DirectionHint item={item} />
       </div>
+      <TargetLine item={item} className="-mt-1.5 mb-2.5" />
       <ScorecardStrip
         scores={item.scores}
-        total={block.target_sessions}
+        total={item.target_sessions}
         direction={drill.scoring_direction}
         unit={drill.unit}
         highlightNext={isNext}
@@ -131,6 +134,17 @@ function DrillRow({ item, block, isNext }: { item: BlockDrillItem; block: Traini
       />
     </Link>
   )
+}
+
+// Practice-card drills: "PP 2/9 · Target 7 · 30 ft". Shown only when the drill has a target score or distance.
+export function TargetLine({ item, className }: { item: BlockDrillItem; className?: string }) {
+  if (item.target_score === null && !item.target_distance) return null
+  const parts = [
+    `PP ${Math.min(item.session_count, item.target_sessions)}/${item.target_sessions}`,
+    item.target_score !== null ? `Target ${item.target_score}` : 'Set a baseline',
+    item.target_distance,
+  ].filter(Boolean)
+  return <p className={cn('label normal-case tracking-normal text-muted-foreground', className)}>{parts.join(' · ')}</p>
 }
 
 function DoneRow({ item, blockId }: { item: BlockDrillItem; blockId: string }) {

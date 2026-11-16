@@ -8,6 +8,7 @@ import { saveDrillLog, skipDrillLog } from '@/lib/actions/drill-logs'
 import { parseInstructions } from '@/lib/instructions'
 import { ScoreInput } from '@/components/scoring/score-input'
 import { BlockCompletionScreen } from '@/components/scoring/block-completion-screen'
+import { TargetLine } from '@/components/today/today-client'
 import { ScorecardStrip } from '@/components/ui/scorecard-strip'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
@@ -119,10 +120,11 @@ export function DrillScoringClient({ block, drillItem, drills, blockId }: DrillS
           )}
         </div>
         <h1 className="screen-title mt-2 text-balance">{drill.name}</h1>
+        <TargetLine item={drillItem} className="mt-1" />
         <div className="mt-3 overflow-x-auto pb-1">
           <ScorecardStrip
             scores={scores}
-            total={block.target_sessions}
+            total={drillItem.target_sessions}
             direction={drill.scoring_direction}
             unit={drill.unit}
             highlightNext={!result}
